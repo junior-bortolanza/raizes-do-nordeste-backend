@@ -1,0 +1,19 @@
+target/
+
+# Configurações e credenciais locais
+.env
+.env.*
+!.env.example
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Java e Docker
+*.log
+*.jar
+pgdata/
