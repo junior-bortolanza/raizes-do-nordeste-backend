@@ -17,7 +17,7 @@ A aplicação lê variáveis de ambiente (padrões em `application.yml`). Export
 ```powershell
 mvn spring-boot:run          # Flyway cria o schema (V1) e o seed (V2)
 mvn test                     # 31 testes, H2 em modo PostgreSQL
-docker compose --profile app up --build   # opcional: banco + aplicação
+docker compose up --build     # banco + aplicação
 ```
 - API: `http://localhost:8080/api/v1`
 - **Swagger UI: `http://localhost:8080/api/v1/swagger-ui.html`** (OpenAPI em `/api/v1/v3/api-docs`)
@@ -93,5 +93,34 @@ Importe `postman/raizes-do-nordeste.postman_collection.json` e `postman/local.po
 - **Planejado (tabelas criadas, sem endpoints):** campanhas, fidelidade/pontos (descontos = 0 hoje), cache.
 - Equipe vê pedidos de todas as unidades (sem escopo por unidade).
 
+## Publicação no GitHub
+
+Antes de publicar, mantenha os arquivos locais e credenciais fora do controle de versão:
+
+```powershell
+git status
+git add .
+git commit -m "feat: atualizar projeto"
+git push -u origin master
+```
+
+Não envie `.env`, arquivos dentro de `target/`, configurações pessoais de IDE ou backups de banco. Use `.env.example` como modelo de configuração.
+
+## PostgreSQL e pgAdmin
+
+O banco principal pode ser iniciado com:
+
+```powershell
+docker compose up -d db
+```
+
+Para executar o pgAdmin em um container separado:
+
+```powershell
+docker run --name raizes-pgadmin -e PGADMIN_DEFAULT_EMAIL=admin@raizes.com -e PGADMIN_DEFAULT_PASSWORD=admin -p 5050:80 --network raizes-do-nordeste-api_default -d dpage/pgadmin4
+```
+
+Acesse `http://localhost:5050` e cadastre o servidor com host `db`, porta `5432`, banco `raizes`, usuário `postgres` e a senha configurada localmente.
+
 ## Declaração de uso de IA
-> Reservado: descreva aqui as ferramentas de IA utilizadas (ex.: GitHub Copilot), em quais partes (código, testes, documentação) e como o conteúdo foi revisado e validado pelo autor.
+> Este projeto utilizou a ferramenta de IA GitHub Copilot para auxiliar na geração de código, especialmente em trechos repetitivos ou baseados em padrões conhecidos. O autor revisou e validou todo o código gerado, garantindo que estivesse de acordo com os requisitos do projeto e funcionando corretamente.
